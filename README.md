@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kunal Ranjan Singh — Portfolio
 
-## Getting Started
-
-First, run the development server:
+Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Motion.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev     # http://localhost:3000
+npm run build   # production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## What's on the site
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Hero** — flip-calendar cycling roles, cut-out portrait, holographic *ability card* (tilt + flip).
+- **Pull cord** (top-right) — pull or click to switch the lights (light ↔ dark). Remembered per visitor.
+- **Doors** — one arched door per product; hover opens it, click walks through to `/work/[slug]`.
+- **Toolkit** — capabilities + grouped skill chips.
+- **My story** — sticky year marker over a clock face; education + current work, real dates only.
+- **Let's talk** — 3-step form that opens a pre-filled email (no backend, nothing stored).
+- Live India local time in the header and footer; back-to-top with scroll progress.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Content & configuration
 
-## Learn More
+| What | Where |
+| --- | --- |
+| Name, contact links, education, CGPA | `src/lib/site.ts` |
+| Products (copy, features, door colour, verified tech tags) | `src/data/projects.ts` |
+| Roles, capabilities, skills, story timeline | `src/data/content.ts` |
+| Portrait | `public/images/kunal-ranjan-singh.webp` (original) and `-cutout.webp` (background removed locally) |
+| Project screenshots | `public/images/projects/*.png` (captures of the live sites) |
+| Production URL (canonical, sitemap, OG) | `NEXT_PUBLIC_SITE_URL` env var (auto-detected on Vercel) |
 
-To learn more about Next.js, take a look at the following resources:
+## Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/app/                layout, home, /work/[slug], template (page fade), sitemap, robots, icons, OG
+src/components/
+  layout/               Header, ContactFooter
+  sections/             Hero, Doors, Toolkit, Story
+  hero/                 FlipCalendar, AbilityCard
+  request/              RequestModal (provider + button)
+  ui/                   Pill, Modal, PullCord, LocalTime, BackToTop, motion helpers
+src/data/               projects + content
+src/lib/                site config, theme store, theme init script
+```

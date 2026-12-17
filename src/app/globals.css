@@ -1,26 +1,269 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ------------------------------------------------------------------
+   Theme tokens — light by default, "lights off" via the pull cord
+   ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #e8e4e0;
+  --surface: #f2efeb;
+  --surface-2: #dfdad5;
+  --ink: #1a1818;
+  --muted: #615c57;
+  --line: rgb(26 24 24 / 0.12);
+  --accent: #b4613e;
+  --invert: #1a1818;
+  --on-invert: #ece8e3;
+  --footer: #1a1818;
+  --texture: rgb(26 24 24 / 0.022);
+  --glow: rgb(255 255 255 / 0.55);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #161414;
+  --surface: #211e1d;
+  --surface-2: #2b2827;
+  --ink: #ece8e3;
+  --muted: #a29b95;
+  --line: rgb(236 232 227 / 0.13);
+  --accent: #dc8c64;
+  --invert: #ece8e3;
+  --on-invert: #1a1818;
+  --footer: #0e0d0d;
+  --texture: rgb(255 255 255 / 0.018);
+  --glow: rgb(255 214 170 / 0.07);
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-invert: var(--invert);
+  --color-on-invert: var(--on-invert);
+  --color-footer: var(--footer);
+
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --color-paper: #ece8e3;
+  --color-coal: #1a1818;
+}
+
+/* ------------------------------------------------------------------
+   Utilities
+   ------------------------------------------------------------------ */
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1440px;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 6.5rem;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Mono label, e.g. dates and counters */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* "• Section name" kicker */
+@utility kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: currentColor;
+    opacity: 0.8;
+  }
+}
+
+/* Big sentence-case headline type */
+@utility headline {
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--bg);
+  }
+
+  body {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(1200px 600px at 50% -10%, var(--glow), transparent 70%),
+      repeating-linear-gradient(135deg, var(--texture) 0 1px, transparent 1px 10px);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  ::selection {
+    background-color: var(--ink);
+    color: var(--bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------
+   Doors
+   ------------------------------------------------------------------ */
+.door-wall {
+  background: radial-gradient(70% 60% at 50% 45%, var(--glow), transparent 75%);
+}
+
+.door-flutes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgb(255 255 255 / 0.07) 0 2px,
+    rgb(0 0 0 / 0.14) 2px 4px,
+    transparent 4px 9px
+  );
+}
+
+.brass {
+  background: linear-gradient(
+    160deg,
+    #f3dc95 0%,
+    #c99a43 38%,
+    #a87a2c 62%,
+    #e8c773 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    inset 0 -1px 0 rgb(0 0 0 / 0.25),
+    0 2px 4px rgb(0 0 0 / 0.25);
+}
+
+.rope {
+  background: repeating-linear-gradient(
+    -55deg,
+    #c9b089 0 2px,
+    #8f7650 2px 4px
+  );
+}
+
+/* ------------------------------------------------------------------
+   Entrance animations that run from first paint (no JS needed)
+   ------------------------------------------------------------------ */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+}
+@keyframes line-up {
+  from {
+    transform: translate3d(0, 110%, 0);
+  }
+}
+.anim-fade-up {
+  /* backwards (not both): once finished no transform remains, so fixed-position
+     descendants (e.g. modals) aren't trapped in a new containing block */
+  animation: fade-up 0.8s var(--ease-out-expo) backwards;
+}
+.anim-line-up {
+  animation: line-up 0.9s var(--ease-out-expo) backwards;
+}
+
+/* ------------------------------------------------------------------
+   Story colour wash — animatable colour, cheap radial gradient (no blur filter)
+   ------------------------------------------------------------------ */
+@property --blob {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #f0a77f;
+}
+.blob {
+  background: radial-gradient(closest-side, var(--blob), transparent);
+  transition: --blob 1s ease;
+}
+
+/* ------------------------------------------------------------------
+   Theme switch: crossfade the whole page (View Transitions API)
+   ------------------------------------------------------------------ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.55s;
+  animation-timing-function: ease-in-out;
+}
+
+/* ------------------------------------------------------------------
+   Ability card stage: slow drifting embers
+   ------------------------------------------------------------------ */
+@keyframes ember-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--o, 0.5);
+  }
+  85% {
+    opacity: var(--o, 0.5);
+  }
+  100% {
+    transform: translate3d(var(--dx, 0px), -22vh, 0);
+    opacity: 0;
+  }
+}
+.ember {
+  position: absolute;
+  border-radius: 9999px;
+  background: #d9a35f;
+  box-shadow: 0 0 8px rgb(217 163 95 / 0.6);
+  animation: ember-drift var(--t, 14s) linear var(--d, 0s) infinite;
 }
